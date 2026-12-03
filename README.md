@@ -2,8 +2,8 @@
 
 **ТрубаДело** — MVP сервиса заказа сантехника. Клиент за 2 минуты оформляет заявку (тип проблемы → описание и адрес → дата и время → контакты), сразу видит цену вызова и получает номер заявки. Диспетчер в своей панели видит все заявки, назначает мастера и меняет статус.
 
-- 🌐 **Демо:** https://trubadelo.vercel.app (сайт для клиентов)
-- 🛠 **Панель диспетчера:** https://trubadelo.vercel.app/admin.html (демо-PIN `1234`)
+- 🌐 **Демо:** _ссылка появится после деплоя_ (сайт для клиентов)
+- 🛠 **Панель диспетчера:** `/admin.html` на том же сайте (демо-PIN `1234`)
 - 🎬 **Демо-видео:** [`docs/demo-video.mp4`](docs/demo-video.mp4)
 
 ![Главная](docs/screen-home.png)
@@ -92,9 +92,17 @@ docs/               скриншоты и демо-видео
 4. Онлайн-оплата (Kaspi, карта) и отзывы с рейтингом мастеров.
 5. Авторизация диспетчеров на сервере, роли.
 
-## Команда и материалы проекта
+## Материалы проекта
 
-Майнд-карта, доска задач, питч-дек и речь лежат в папке материалов проекта, ссылки на всё собраны на доске задач.
+| Что | Файл |
+|---|---|
+| Интеллект-карта | [mindmap-trubadelo.xmind](docs/materials/mindmap-trubadelo.xmind), [PDF](docs/materials/mindmap-trubadelo.pdf), [текстом](docs/materials/mindmap.md) |
+| Доска задач (Trello) | [trello-board.md](docs/materials/trello-board.md), [CSV](docs/materials/trello-board.csv), [JSON](docs/materials/trello-board.json) |
+| Речь на 5 минут | [speech-5min.md](docs/materials/speech-5min.md) |
+| Сценарий демо-видео | [demo-script.md](docs/materials/demo-script.md) |
+| Демо-видео | [demo-video.mp4](docs/demo-video.mp4) |
+
+![Интеллект-карта](docs/mindmap.png)
 
 ---
 Учебный стартап-проект, 2026.
