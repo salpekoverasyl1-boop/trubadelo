@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ТрубаДело — панель диспетчера</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="./"><span class="logo-mark">🔧</span>ТрубаДело</a>
+      <nav class="nav">
+        <a href="./">Сайт для клиентов</a>
+        <a href="#" id="logout" style="display:none">Выйти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card login" id="login">
+      <h2 class="step-title">Вход для диспетчера</h2>
+      <p class="step-sub">Демо-PIN: <b>1234</b></p>
+      <div class="field" id="f-pin">
+        <label for="pin">PIN-код</label>
+        <input id="pin" type="password" inputmode="numeric" autocomplete="off">
+        <div class="err-text">Неверный PIN.</div>
+      </div>
+      <button class="btn btn-primary" id="enter" style="width:100%">Войти</button>
+    </div>
+
+    <section id="panel" style="display:none">
+      <div class="admin-head">
+        <h1>Заявки</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost" id="export">⬇ Экспорт CSV</button>
+          <button class="btn btn-ghost" id="reset">↺ Демо-данные</button>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="toolbar">
+        <input id="search" placeholder="Поиск: имя, телефон, адрес, номер заявки">
+        <select id="filter-status"><option value="">Все статусы</option></select>
+        <select id="filter-problem"><option value="">Все проблемы</option></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>№</th><th>Проблема</th><th>Клиент</th><th>Адрес и время</th><th>Цена</th><th>Мастер</th><th>Статус</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="empty" style="display:none">Заявок не найдено.</div>
+      </div>
+      <p class="note">MVP хранит заявки в браузере (localStorage). Заявка, оформленная на сайте в этом же браузере, сразу появляется здесь.</p>
+    </section>
+  </main>
+
+  <script src="assets/store.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

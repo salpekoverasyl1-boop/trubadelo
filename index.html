@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ТрубаДело — вызов сантехника за 2 минуты</title>
+  <meta name="description" content="ТрубаДело: онлайн-заявка на ремонт сантехники. Выберите проблему, удобное время и получите мастера.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="./"><span class="logo-mark">🔧</span>ТрубаДело</a>
+      <nav class="nav">
+        <a href="#how" class="hide-sm">Как это работает</a>
+        <a href="#order">Заказать</a>
+        <a href="admin.html">Диспетчер</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Течёт, засорилось, сломалось?<br><span>Сантехник за 2 минуты онлайн.</span></h1>
+      <p>Опишите проблему, выберите удобное время — диспетчер подтвердит заявку и назначит проверенного мастера. Цена известна заранее.</p>
+      <div class="badges">
+        <span class="badge">⏱ Приезд от 60 минут</span>
+        <span class="badge">💰 Фиксированная цена вызова</span>
+        <span class="badge">🛡 Гарантия на работу 6 месяцев</span>
+      </div>
+    </section>
+
+    <section class="order" id="order">
+      <div class="card">
+        <div class="steps" aria-hidden="true">
+          <div class="step-dot active"></div><div class="step-dot"></div><div class="step-dot"></div><div class="step-dot"></div>
+        </div>
+
+        <!-- Шаг 1 -->
+        <div class="step active" data-step="1">
+          <h2 class="step-title">1. Что случилось?</h2>
+          <p class="step-sub">Выберите тип проблемы — так мы подберём мастера и сразу покажем цену.</p>
+          <div class="problems" id="problems"></div>
+        </div>
+
+        <!-- Шаг 2 -->
+        <div class="step" data-step="2">
+          <h2 class="step-title">2. Опишите подробнее</h2>
+          <p class="step-sub">Пара предложений помогут мастеру взять нужные запчасти.</p>
+          <div class="field" id="f-description">
+            <label for="description">Описание проблемы</label>
+            <textarea id="description" rows="4" placeholder="Например: капает из-под смесителя на кухне, вода уже на полу"></textarea>
+            <div class="err-text">Опишите проблему хотя бы в нескольких словах (от 10 символов).</div>
+          </div>
+          <div class="field" id="f-address">
+            <label for="address">Адрес</label>
+            <input id="address" placeholder="Улица, дом, квартира">
+            <div class="err-text">Укажите адрес.</div>
+          </div>
+        </div>
+
+        <!-- Шаг 3 -->
+        <div class="step" data-step="3">
+          <h2 class="step-title">3. Когда удобно?</h2>
+          <p class="step-sub">Выберите дату и интервал. Срочный выезд — в течение часа.</p>
+          <label class="urgent"><input type="checkbox" id="urgent"> <span><b>Срочно, течёт прямо сейчас</b> — приедем в течение 60 минут (+<span id="urgent-fee"></span>)</span></label>
+          <div id="when-block">
+            <div class="field" id="f-date">
+              <label for="date">Дата</label>
+              <input type="date" id="date">
+              <div class="err-text">Выберите дату (не в прошлом).</div>
+            </div>
+            <div class="field" id="f-time">
+              <label>Время</label>
+              <div class="slots" id="slots"></div>
+              <div class="err-text">Выберите интервал.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Шаг 4 -->
+        <div class="step" data-step="4">
+          <h2 class="step-title">4. Контакты и подтверждение</h2>
+          <p class="step-sub">Диспетчер позвонит, чтобы подтвердить заявку.</p>
+          <div class="row">
+            <div class="field" id="f-name">
+              <label for="name">Имя</label>
+              <input id="name" placeholder="Как к вам обращаться">
+              <div class="err-text">Укажите имя.</div>
+            </div>
+            <div class="field" id="f-phone">
+              <label for="phone">Телефон</label>
+              <input id="phone" type="tel" placeholder="+7 7__ ___ __ __">
+              <div class="err-text">Введите телефон (минимум 10 цифр).</div>
+            </div>
+          </div>
+          <div class="summary" id="summary"></div>
+          <div class="field" style="margin-top:16px" id="f-agree">
+            <label class="check"><input type="checkbox" id="agree"> Согласен на обработку персональных данных для выполнения заявки</label>
+            <div class="err-text">Нужно согласие, чтобы мы могли связаться с вами.</div>
+          </div>
+        </div>
+
+        <!-- Готово -->
+        <div class="step" data-step="5">
+          <div class="done">
+            <div class="big">✅</div>
+            <h2 class="step-title">Заявка принята!</h2>
+            <p class="step-sub">Номер вашей заявки:</p>
+            <p><span class="ticket" id="ticket"></span></p>
+            <p class="step-sub">Диспетчер перезвонит в течение 10 минут и назовёт имя мастера.</p>
+            <button class="btn btn-ghost" id="again">Оформить ещё одну заявку</button>
+          </div>
+        </div>
+
+        <div class="actions" id="actions">
+          <button class="btn btn-ghost" id="back">← Назад</button>
+          <button class="btn btn-primary" id="next">Далее →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>Как это работает</h2>
+      <div class="features">
+        <div class="card feature"><div class="ico">📝</div><h3>Заявка за 2 минуты</h3><p>4 простых шага без регистрации и звонков в 5 разных фирм.</p></div>
+        <div class="card feature"><div class="ico">📞</div><h3>Диспетчер подтверждает</h3><p>Заявка сразу попадает в панель диспетчера, он назначает свободного мастера.</p></div>
+        <div class="card feature"><div class="ico">🔧</div><h3>Мастер приезжает</h3><p>Проверенные мастера с инструментом и запчастями, цена вызова фиксирована.</p></div>
+        <div class="card feature"><div class="ico">⭐</div><h3>Гарантия</h3><p>6 месяцев гарантии на работы, статус заявки виден в любой момент.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">ТрубаДело · учебный MVP стартап-проекта · <a href="admin.html">Панель диспетчера</a></div>
+  </footer>
+
+  <script src="assets/store.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
