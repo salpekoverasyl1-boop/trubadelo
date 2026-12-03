@@ -96,13 +96,16 @@ docs/               скриншоты и демо-видео
 
 | Что | Файл |
 |---|---|
-| Интеллект-карта | [mindmap-trubadelo.xmind](docs/materials/mindmap-trubadelo.xmind), [PDF](docs/materials/mindmap-trubadelo.pdf), [текстом](docs/materials/mindmap.md) |
+| Интеллект-карта MVP | [mvp-mindmap.xmind](docs/mvp-mindmap.xmind), [PDF](docs/mvp-mindmap.pdf), [картинка](docs/mvp-mindmap.png) |
+| Интеллект-карта проекта | [mindmap-trubadelo.xmind](docs/materials/mindmap-trubadelo.xmind), [PDF](docs/materials/mindmap-trubadelo.pdf), [текстом](docs/materials/mindmap.md) |
 | Доска задач (Trello) | [trello-board.md](docs/materials/trello-board.md), [CSV](docs/materials/trello-board.csv), [JSON](docs/materials/trello-board.json) |
 | Речь на 5 минут | [speech-5min.md](docs/materials/speech-5min.md) |
 | Сценарий демо-видео | [demo-script.md](docs/materials/demo-script.md) |
 | Демо-видео | [demo-video.mp4](docs/demo-video.mp4) |
 
-![Интеллект-карта](docs/mindmap.png)
+![Интеллект-карта MVP](docs/mvp-mindmap.png)
+
+![Интеллект-карта проекта](docs/mindmap.png)
 
 ---
 Учебный стартап-проект, 2026.
