@@ -6,7 +6,7 @@
       "cards": [
         {
           "name": "🌐 MVP — публичная ссылка",
-          "desc": "Сайт для клиентов: ССЫЛКА_НА_САЙТ (добавить после деплоя)\nПанель диспетчера: ССЫЛКА_НА_САЙТ (добавить после деплоя)/admin.html (PIN 1234)",
+          "desc": "Сайт для клиентов: https://salpekoverasyl1-boop.github.io/trubadelo/\nПанель диспетчера: https://salpekoverasyl1-boop.github.io/trubadelo/admin.html (PIN 1234)",
           "label": "Ссылки"
         },
         {
@@ -73,11 +73,6 @@
           "name": "Подготовка к защите проекта",
           "desc": "Прогон речи 5 минут, проверка демо",
           "label": "Презентация"
-        },
-        {
-          "name": "Публикация MVP на Vercel",
-          "desc": "Import репозитория на vercel.com/new, вставить ссылку в README и доску",
-          "label": "Разработка"
         }
       ]
     },
@@ -108,6 +103,11 @@
           "name": "Демо-видео MVP",
           "desc": "30 секунд, сценарий в docs/materials/demo-script.md",
           "label": "Презентация"
+        },
+        {
+          "name": "Публикация MVP на GitHub Pages",
+          "desc": "Сайт открыт по публичной ссылке, ссылка в README и на доске",
+          "label": "Разработка"
         },
         {
           "name": "README с инструкцией запуска",
