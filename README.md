@@ -2,8 +2,9 @@
 
 **ТрубаДело** — MVP сервиса заказа сантехника. Клиент за 2 минуты оформляет заявку (тип проблемы → описание и адрес → дата и время → контакты), сразу видит цену вызова и получает номер заявки. Диспетчер в своей панели видит все заявки, назначает мастера и меняет статус.
 
-- 🌐 **Демо:** https://salpekoverasyl1-boop.github.io/trubadelo/ (сайт для клиентов)
-- 🛠 **Панель диспетчера:** https://salpekoverasyl1-boop.github.io/trubadelo/admin.html (демо-PIN `1234`)
+- 🌐 **Демо (Vercel):** https://trubadelo.vercel.app/ (сайт для клиентов)
+- 🛠 **Панель диспетчера:** https://trubadelo.vercel.app/admin.html (демо-PIN `1234`)
+- 🪞 **Зеркало на GitHub Pages:** https://salpekoverasyl1-boop.github.io/trubadelo/
 - 🎬 **Демо-видео:** [`docs/demo-video.mp4`](docs/demo-video.mp4)
 
 ![Главная](docs/screen-home.png)
@@ -64,7 +65,7 @@ python -m http.server 8000
 
 Сайт статический, поэтому подойдёт любой хостинг:
 
-- **Vercel:** `npx vercel` в папке проекта (или Import Git Repository в панели Vercel, Framework Preset: *Other*).
+- **Vercel** (подключён, каждый пуш в `main` обновляет https://trubadelo.vercel.app/): `npx vercel` в папке проекта (или Import Git Repository в панели Vercel, Framework Preset: *Other*).
 - **GitHub Pages:** Settings → Pages → Branch `main`, папка `/ (root)`.
 
 ## Структура

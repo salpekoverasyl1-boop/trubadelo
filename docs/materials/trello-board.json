@@ -6,7 +6,7 @@
       "cards": [
         {
           "name": "🌐 MVP — публичная ссылка",
-          "desc": "Сайт для клиентов: https://salpekoverasyl1-boop.github.io/trubadelo/\nПанель диспетчера: https://salpekoverasyl1-boop.github.io/trubadelo/admin.html (PIN 1234)",
+          "desc": "Сайт для клиентов: https://trubadelo.vercel.app/\nПанель диспетчера: https://trubadelo.vercel.app/admin.html (PIN 1234)",
           "label": "Ссылки"
         },
         {

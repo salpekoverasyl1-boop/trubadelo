@@ -5,8 +5,8 @@
 ## 📌 Ссылки проекта
 
 - **🌐 MVP — публичная ссылка** [Ссылки]  
-  Сайт для клиентов: https://salpekoverasyl1-boop.github.io/trubadelo/  
-  Панель диспетчера: https://salpekoverasyl1-boop.github.io/trubadelo/admin.html (PIN 1234)
+  Сайт для клиентов: https://trubadelo.vercel.app/  
+  Панель диспетчера: https://trubadelo.vercel.app/admin.html (PIN 1234)
 - **💻 GitHub — код и README** [Ссылки]  
   https://github.com/salpekoverasyl1-boop/trubadelo
 - **🎬 Демо-видео** [Ссылки]  
