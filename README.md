@@ -263,6 +263,8 @@ docs/materials/     речь, сценарий видео, доска задач
 | Речь на 5 минут | [speech-5min.md](docs/materials/speech-5min.md) |
 | Сценарий демо-видео | [demo-script.md](docs/materials/demo-script.md) |
 | Презентация (Word) | [trubadelo-presentation.docx](docs/materials/trubadelo-presentation.docx) |
+| Презентация PowerPoint (10 слайдов, речь в заметках) | [trubadelo-pitch.pptx](docs/materials/trubadelo-pitch.pptx) |
+| Сценарий выступления по слайдам | [trubadelo-pitch-script.pptx](docs/materials/trubadelo-pitch-script.pptx) |
 
 ![Итоговая интеллект-карта](docs/mindmap-final.png)
 
