@@ -9,6 +9,7 @@
 | 🪞 Зеркало на GitHub Pages (без базы) | https://salpekoverasyl1-boop.github.io/trubadelo/ |
 | 📋 Доска задач Trello | https://trello.com/b/QeXM0WEg/trubodello |
 | 🧠 Интеллект-карта | [PDF](docs/materials/mvp-trubadelo-final.pdf), [.xmind](docs/materials/mvp-trubadelo-final.xmind) |
+| 🎤 Презентация | [PowerPoint, 10 слайдов](docs/materials/trubadelo-pitch.pptx), [сценарий выступления](docs/materials/trubadelo-pitch-script.pptx), [речь на 5 минут](docs/materials/speech-5min.md), [Word-версия](docs/materials/trubadelo-presentation.docx) |
 
 ![Главная](docs/screen-home.png)
 
@@ -24,6 +25,7 @@
 - [Структура](#структура)
 - [Ограничения MVP](#ограничения-mvp)
 - [Дальнейшее развитие](#дальнейшее-развитие)
+- [Презентация](#презентация)
 - [Материалы проекта](#материалы-проекта)
 - [AI-инструменты](#ai-инструменты)
 
@@ -251,6 +253,15 @@ docs/materials/     речь, сценарий видео, доска задач
 | 6 месяц | онлайн-оплата (Kaspi, карта), отзывы и рейтинг, 5+ мастеров-партнёров, пилот с ОСИ |
 
 Сознательно не делаем: торг и аукцион цен, другие виды ремонта, интернет-магазин сантехники.
+
+## Презентация
+
+[![Первый слайд презентации](docs/pitch-preview.png)](docs/materials/trubadelo-pitch.pptx)
+
+- [trubadelo-pitch.pptx](docs/materials/trubadelo-pitch.pptx): питч-презентация на 10 слайдов (фраза, проблема, для кого, решение, демо, конкуренты, MVP, план, обо мне, итог). Текст речи лежит в заметках к слайдам.
+- [trubadelo-pitch-script.pptx](docs/materials/trubadelo-pitch-script.pptx): сценарий выступления, где для каждого слайда есть заголовок-вывод, время и блок «Что я говорю».
+- [speech-5min.md](docs/materials/speech-5min.md): речь на 5 минут текстом, сценарий демо и ответы на вопросы.
+- [trubadelo-presentation.docx](docs/materials/trubadelo-presentation.docx): Word-версия презентации.
 
 ## Материалы проекта
 
