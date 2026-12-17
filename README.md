@@ -111,6 +111,7 @@ docs/               скриншоты и демо-видео
 
 | Что | Файл |
 |---|---|
+| **Итоговая интеллект-карта (6 ветвей)** | [mvp-trubadelo-final.xmind](docs/materials/mvp-trubadelo-final.xmind), [PDF](docs/materials/mvp-trubadelo-final.pdf) |
 | Интеллект-карта MVP | [mvp-mindmap.xmind](docs/mvp-mindmap.xmind), [PDF](docs/mvp-mindmap.pdf), [картинка](docs/mvp-mindmap.png) |
 | Интеллект-карта проекта | [mindmap-trubadelo.xmind](docs/materials/mindmap-trubadelo.xmind), [PDF](docs/materials/mindmap-trubadelo.pdf), [текстом](docs/materials/mindmap.md) |
 | Доска задач (Trello) | [trello-board.md](docs/materials/trello-board.md), [CSV](docs/materials/trello-board.csv), [JSON](docs/materials/trello-board.json) |
@@ -121,6 +122,16 @@ docs/               скриншоты и демо-видео
 ![Интеллект-карта MVP](docs/mvp-mindmap.png)
 
 ![Интеллект-карта проекта](docs/mindmap.png)
+
+## AI-инструменты
+
+В проекте использовался **Claude** (Anthropic):
+
+- код MVP: сайт заказа, панель диспетчера, API на Vercel Functions и база Neon;
+- тексты: README, речь на 5 минут, сценарий демо-видео;
+- интеллект-карта, доска задач с MoSCoW и питч-дек.
+
+Идею, проблему, решения по продукту и проверку работы делал автор проекта.
 
 ---
 Учебный стартап-проект, 2026.

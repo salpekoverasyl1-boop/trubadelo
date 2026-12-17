@@ -1,68 +1,95 @@
 {
-  "board": "ТрубаДело — стартап-проект",
+  "board": "ТрубаДело — доска проекта",
+  "updated": "2026-12-17",
+  "labels": {
+    "Must": "красная",
+    "Should": "оранжевая",
+    "Could": "жёлтая",
+    "Won't": "серая/чёрная",
+    "Этап 1 · MVP": "зелёная",
+    "Этап 2 · 1–2 мес": "голубая",
+    "Этап 3 · 3 мес": "синяя",
+    "Этап 4 · 6 мес": "фиолетовая"
+  },
   "lists": [
     {
-      "name": "📌 Ссылки проекта",
+      "name": "📦 Пакет проекта",
       "cards": [
         {
-          "name": "🌐 MVP — публичная ссылка",
-          "desc": "Сайт для клиентов: https://trubadelo.vercel.app/\nПанель диспетчера: https://trubadelo.vercel.app/admin.html (PIN 1234)",
-          "label": "Ссылки"
-        },
-        {
-          "name": "💻 GitHub — код и README",
-          "desc": "https://github.com/salpekoverasyl1-boop/trubadelo",
-          "label": "Ссылки"
-        },
-        {
-          "name": "🎬 Демо-видео",
-          "desc": "https://github.com/salpekoverasyl1-boop/trubadelo/blob/main/docs/demo-video.mp4",
-          "label": "Ссылки"
-        },
-        {
-          "name": "🧠 Майнд-карта (.xmind / PDF)",
-          "desc": "https://github.com/salpekoverasyl1-boop/trubadelo/tree/main/docs/materials",
-          "label": "Ссылки"
-        },
-        {
-          "name": "🎤 Питч-дек и речь на 5 минут",
-          "desc": "https://github.com/salpekoverasyl1-boop/trubadelo/tree/main/docs/materials",
-          "label": "Ссылки"
+          "name": "📦 Пакет проекта",
+          "desc": "🌐 MVP (сайт для клиентов): https://trubadelo.vercel.app/\n🛠 Панель диспетчера: https://trubadelo.vercel.app/admin.html (демо-PIN 1234)\n🪞 Зеркало: https://salpekoverasyl1-boop.github.io/trubadelo/\n💻 GitHub (код и README): https://github.com/salpekoverasyl1-boop/trubadelo\n🎬 Демо-видео: https://github.com/salpekoverasyl1-boop/trubadelo/blob/main/docs/demo-video.mp4\n🧠 Интеллект-карта XMind: https://app.xmind.com/share/ZkBFPgZE\n🧠 Интеллект-карта PDF: https://github.com/salpekoverasyl1-boop/trubadelo/blob/main/docs/materials/mvp-trubadelo-final.pdf\n🎤 Питч-дек (10 слайдов): https://claude.ai/artifact/6hpn5cC2toweytP6WqkdV6\n🗣 Речь на 5 минут: https://github.com/salpekoverasyl1-boop/trubadelo/blob/main/docs/materials/speech-5min.md\n🤖 AI-инструменты: Claude (код MVP, тексты, интеллект-карта, презентация)",
+          "labels": [
+            "Must"
+          ]
         }
       ]
     },
     {
-      "name": "📋 Бэклог",
+      "name": "📋 Backlog",
       "cards": [
         {
-          "name": "Бэкенд и общая база заявок (Supabase)",
-          "desc": "Заменить localStorage на API; меняется только assets/store.js",
-          "label": "Разработка"
+          "name": "Уведомления в Telegram",
+          "desc": "Бот пишет диспетчеру о новой заявке и клиенту о смене статуса",
+          "labels": [
+            "Should",
+            "Этап 2 · 1–2 мес"
+          ]
         },
         {
-          "name": "Уведомления в Telegram о новой заявке",
-          "desc": "Бот пишет диспетчеру и клиенту при смене статуса",
-          "label": "Разработка"
+          "name": "Custdev: 15 интервью с жильцами",
+          "desc": "Проверить гипотезы о цене вызова и скорости приезда",
+          "labels": [
+            "Should",
+            "Этап 2 · 1–2 мес"
+          ]
         },
         {
           "name": "Кабинет мастера",
-          "desc": "Заявки на сегодня, маршрут, фото до/после",
-          "label": "Разработка"
+          "desc": "Заявки на день, маршрут, фото «до/после»",
+          "labels": [
+            "Could",
+            "Этап 3 · 3 мес"
+          ]
         },
         {
-          "name": "Онлайн-оплата и отзывы",
-          "desc": "Kaspi / карта, рейтинг мастеров",
-          "label": "Разработка"
+          "name": "Авторизация диспетчеров и роли",
+          "desc": "Вместо одного общего PIN: логин для каждого диспетчера",
+          "labels": [
+            "Could",
+            "Этап 2 · 1–2 мес"
+          ]
+        },
+        {
+          "name": "Онлайн-оплата (Kaspi, карта)",
+          "desc": "Сейчас клиент платит мастеру на месте",
+          "labels": [
+            "Could",
+            "Этап 4 · 6 мес"
+          ]
+        },
+        {
+          "name": "Отзывы и рейтинг мастеров",
+          "desc": "Имеют смысл после первых реальных заказов",
+          "labels": [
+            "Could",
+            "Этап 4 · 6 мес"
+          ]
         },
         {
           "name": "Найти 5 мастеров-партнёров",
           "desc": "Договор, проверка документов, тестовые заказы",
-          "label": "Бизнес"
+          "labels": [
+            "Should",
+            "Этап 4 · 6 мес"
+          ]
         },
         {
-          "name": "Custdev: 15 интервью с жильцами",
-          "desc": "Проверить гипотезы о цене и скорости",
-          "label": "Исследование"
+          "name": "Пилот с одним ОСИ / КСК",
+          "desc": "Абонемент: плановые осмотры и приоритетный выезд",
+          "labels": [
+            "Could",
+            "Этап 4 · 6 мес"
+          ]
         }
       ]
     },
@@ -70,9 +97,36 @@
       "name": "🔄 В работе",
       "cards": [
         {
-          "name": "Подготовка к защите проекта",
-          "desc": "Прогон речи 5 минут, проверка демо",
-          "label": "Презентация"
+          "name": "Перезаписать демо-видео на 1–3 минуты",
+          "desc": "Сейчас 31 секунда. Записать с голосом по docs/materials/demo-script.md: заказ + панель диспетчера",
+          "labels": [
+            "Must",
+            "Этап 1 · MVP"
+          ]
+        },
+        {
+          "name": "Убрать заготовки из слайдов и речи",
+          "desc": "Имена команды, ссылка на эту доску, контакт, оценка рынка",
+          "labels": [
+            "Must",
+            "Этап 1 · MVP"
+          ]
+        },
+        {
+          "name": "Указать AI-инструменты на слайде",
+          "desc": "В README уже указаны; добавить строку на последний слайд",
+          "labels": [
+            "Must",
+            "Этап 1 · MVP"
+          ]
+        },
+        {
+          "name": "Репетиция питча с таймером (5 минут)",
+          "desc": "Проверить, что MVP открывается в режиме инкогнито",
+          "labels": [
+            "Must",
+            "Этап 1 · MVP"
+          ]
         }
       ]
     },
@@ -81,43 +135,117 @@
       "cards": [
         {
           "name": "Идея и проблема сформулированы",
-          "desc": "Ремонт сантехники: долго искать мастера, цена неизвестна",
-          "label": "Исследование"
+          "desc": "Долго искать мастера, цена неизвестна, опоздания, нет гарантии",
+          "labels": [
+            "Must",
+            "Этап 1 · MVP"
+          ]
         },
         {
-          "name": "Майнд-карта проекта",
-          "desc": "Файлы .xmind и PDF",
-          "label": "Презентация"
+          "name": "Форма заказа в 4 шага",
+          "desc": "Проблема (8 категорий) → описание и адрес → время / срочно → контакты и цена",
+          "labels": [
+            "Must",
+            "Этап 1 · MVP"
+          ]
         },
         {
-          "name": "MVP: форма заказа в 4 шага",
-          "desc": "Проблема → описание и адрес → время/срочно → контакты и цена",
-          "label": "Разработка"
+          "name": "Номер заявки TD-XXXX после отправки",
+          "desc": "Клиент видит итоговую цену и номер",
+          "labels": [
+            "Must",
+            "Этап 1 · MVP"
+          ]
         },
         {
-          "name": "MVP: панель диспетчера",
-          "desc": "Фильтры, поиск, мастер, статусы, экспорт CSV",
-          "label": "Разработка"
+          "name": "Панель диспетчера",
+          "desc": "PIN, статистика, поиск и фильтры, назначение мастера, статусы",
+          "labels": [
+            "Must",
+            "Этап 1 · MVP"
+          ]
         },
         {
-          "name": "Демо-видео MVP",
-          "desc": "30 секунд, сценарий в docs/materials/demo-script.md",
-          "label": "Презентация"
+          "name": "Общая база заявок: Neon + Vercel Functions",
+          "desc": "Диспетчер видит заявки с любого устройства; без базы — запасной localStorage",
+          "labels": [
+            "Should",
+            "Этап 1 · MVP"
+          ]
         },
         {
-          "name": "Публикация MVP на GitHub Pages",
-          "desc": "Сайт открыт по публичной ссылке, ссылка в README и на доске",
-          "label": "Разработка"
+          "name": "Экспорт заявок в CSV",
+          "desc": "Открывается в Excel",
+          "labels": [
+            "Should",
+            "Этап 1 · MVP"
+          ]
+        },
+        {
+          "name": "Адаптивная вёрстка для телефона",
+          "desc": "",
+          "labels": [
+            "Should",
+            "Этап 1 · MVP"
+          ]
+        },
+        {
+          "name": "Публикация MVP на Vercel",
+          "desc": "https://trubadelo.vercel.app/ — открывается без входа, зеркало на GitHub Pages",
+          "labels": [
+            "Must",
+            "Этап 1 · MVP"
+          ]
         },
         {
           "name": "README с инструкцией запуска",
-          "desc": "Локальный запуск, деплой, структура",
-          "label": "Разработка"
+          "desc": "https://github.com/salpekoverasyl1-boop/trubadelo",
+          "labels": [
+            "Must",
+            "Этап 1 · MVP"
+          ]
         },
         {
-          "name": "Питч-дек 10 слайдов + речь",
-          "desc": "Файлы в docs/materials",
-          "label": "Презентация"
+          "name": "Интеллект-карта: 6 ветвей",
+          "desc": "Проблема, аудитория, конкуренты, ценность, состав MVP, план. https://github.com/salpekoverasyl1-boop/trubadelo/blob/main/docs/materials/mvp-trubadelo-final.pdf",
+          "labels": [
+            "Must",
+            "Этап 1 · MVP"
+          ]
+        },
+        {
+          "name": "Питч-дек 10 слайдов и речь на 5 минут",
+          "desc": "https://claude.ai/artifact/6hpn5cC2toweytP6WqkdV6",
+          "labels": [
+            "Must",
+            "Этап 1 · MVP"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "🚫 Won't (не делаем)",
+      "cards": [
+        {
+          "name": "Торг и аукцион цен",
+          "desc": "Противоречит фиксированной цене вызова",
+          "labels": [
+            "Won't"
+          ]
+        },
+        {
+          "name": "Электрика, мебель и другие ремонты",
+          "desc": "Фокус только на сантехнике",
+          "labels": [
+            "Won't"
+          ]
+        },
+        {
+          "name": "Интернет-магазин сантехники",
+          "desc": "Продаём услугу, а не товары",
+          "labels": [
+            "Won't"
+          ]
         }
       ]
     }
