@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ТрубаДело — статус заявки</title>
+  <meta name="description" content="Проверьте статус заявки на сантехника по её номеру.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="./"><img src="assets/logo.svg" alt="" width="34" height="34">ТрубаДело</a>
+      <nav class="nav" aria-label="Основное меню">
+        <a href="./#prices" class="hide-sm">Цены</a>
+        <a href="track.html" aria-current="page">Статус заявки</a>
+        <a href="./#order" class="nav-call">Вызвать</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero-wall">
+    <div class="narrow">
+      <div class="panel">
+        <h1 class="step-title">Статус заявки</h1>
+        <p class="step-sub">Номер заявки вы получили после отправки, например TD-1005.</p>
+        <form id="find" class="track-form">
+          <label for="id" class="sr-only">Номер заявки</label>
+          <input id="id" name="id" placeholder="TD-1005" autocomplete="off" required style="border:1.5px solid var(--line)">
+          <button class="btn btn-primary" type="submit">Проверить</button>
+        </form>
+        <div class="chips" id="mine"></div>
+        <div id="result" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>ТрубаДело, учебный MVP стартап-проекта</span>
+      <span><a href="./">Оформить заявку</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/store.js"></script>
+  <script src="assets/track.js"></script>
+</body>
+</html>
