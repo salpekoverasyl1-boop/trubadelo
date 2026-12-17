@@ -162,8 +162,46 @@
     return r.ok;
   }
 
+  // Клиент проверяет статус по номеру. Без имени, телефона, адреса и описания.
+  const PUBLIC_FIELDS = ["id", "status", "master", "problem", "urgent", "date", "time", "createdAt", "updatedAt", "rating", "comment"];
+  function pick(r) {
+    const o = {};
+    PUBLIC_FIELDS.forEach(k => { o[k] = r[k] === undefined ? null : r[k]; });
+    return o;
+  }
+  function normId(id) { return String(id || "").trim().toUpperCase().replace(/^(TD)?[-\s]*/, "TD-"); }
+
+  async function getStatus(id) {
+    id = normId(id);
+    const r = await call("GET", API + "?id=" + encodeURIComponent(id));
+    if (r.ok && r.data && r.data.id) {
+      const list = load(), i = list.findIndex(x => x.id === r.data.id);
+      if (i !== -1) { list[i] = Object.assign({}, list[i], r.data); save(list); }
+      return pick(r.data);
+    }
+    if (r.status === 404 && r.data) return null; // база ответила: такой заявки нет
+    const local = load().find(x => x.id === id);
+    return local ? pick(local) : null;
+  }
+
+  // Клиент оценивает выполненную заявку: rating 1–5, comment до 500 символов.
+  async function rate(id, rating, comment) {
+    id = normId(id);
+    rating = Number(rating);
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) return false;
+    comment = comment == null ? null : String(comment).trim().slice(0, 500);
+    const local = load().find(x => x.id === id);
+    const r = await call("PATCH", API + "?id=" + encodeURIComponent(id), { rating, comment });
+    if (r.ok) { if (local) update(id, { rating, comment }); return true; }
+    if (r.data && (r.status === 409 || r.status === 404 || r.status === 400)) return false; // ответ базы
+    // базы нет — сохраняем в браузере, только для выполненной заявки
+    if (!local || local.status !== "done") return false;
+    update(id, { rating, comment });
+    return true;
+  }
+
   window.TDStore = {
-    load, save, create, update, remove, reset, estimate, submit, sync, change,
+    load, save, create, update, remove, reset, estimate, submit, sync, change, getStatus, rate,
     get mode() { return mode; },
     PROBLEMS, STATUSES, MASTERS, URGENT_FEE,
   };

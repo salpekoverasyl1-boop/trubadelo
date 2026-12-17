@@ -32,6 +32,7 @@ export function ensureSchema(sql) {
         created_at  timestamptz NOT NULL DEFAULT now(),
         updated_at  timestamptz
       )`;
+      await sql`ALTER TABLE requests ADD COLUMN IF NOT EXISTS rating smallint, ADD COLUMN IF NOT EXISTS comment text`;
       const [{ n }] = await sql`SELECT count(*)::int AS n FROM requests`;
       if (n === 0) await seed(sql);
     })().catch((e) => { ready = null; throw e; });
@@ -72,5 +73,17 @@ export function toClient(row) {
     master: row.master,
     createdAt: new Date(row.created_at).toISOString(),
     updatedAt: row.updated_at ? new Date(row.updated_at).toISOString() : undefined,
+    rating: row.rating ?? null,
+    comment: row.comment ?? null,
+  };
+}
+
+// Публичный вид заявки для страницы отслеживания: без имени, телефона, адреса и описания.
+export function toPublic(row) {
+  const r = toClient(row);
+  return {
+    id: r.id, status: r.status, master: r.master, problem: r.problem, urgent: r.urgent,
+    date: r.date, time: r.time, createdAt: r.createdAt, updatedAt: r.updatedAt ?? null,
+    rating: r.rating, comment: r.comment,
   };
 }
