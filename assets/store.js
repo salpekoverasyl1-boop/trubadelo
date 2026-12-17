@@ -1,6 +1,8 @@
-// Хранилище заявок. В MVP данные лежат в localStorage браузера,
-// поэтому приложение работает без сервера. Для продакшена этот модуль
-// заменяется на запросы к API (см. README → «Дальнейшее развитие»).
+// Хранилище заявок.
+// Основное место хранения — база Neon через API /api/requests (Vercel Functions),
+// поэтому диспетчер видит заявки с любого устройства.
+// Если API недоступен (нет DATABASE_URL, сайт открыт с GitHub Pages, нет сети),
+// всё работает как раньше: заявки сохраняются в localStorage браузера.
 (function () {
   const KEY = "trubadelo.requests.v1";
 
@@ -53,6 +55,7 @@
       status: "new",
       master: "—",
       createdAt: new Date().toISOString(),
+      offline: true,
     }, data);
     list.unshift(req);
     save(list);
@@ -98,5 +101,70 @@
     ];
   }
 
-  window.TDStore = { load, save, create, update, remove, reset, estimate, PROBLEMS, STATUSES, MASTERS, URGENT_FEE };
+  // ---------- Работа с API (база Neon) ----------
+  const API = "api/requests";
+  let mode = "local"; // "api" — данные из общей базы, "local" — только этот браузер
+
+  async function call(method, url, body, pin) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    try {
+      const headers = { "Content-Type": "application/json" };
+      if (pin) headers["x-admin-pin"] = pin;
+      const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined, signal: ctrl.signal, cache: "no-store" });
+      const type = res.headers.get("content-type") || "";
+      const data = type.includes("application/json") ? await res.json() : null;
+      return { ok: res.ok && data !== null, status: res.status, data };
+    } catch (e) {
+      return { ok: false, status: 0, data: null };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // Клиент оформляет заявку: сначала в базу, при ошибке — в localStorage.
+  async function submit(data) {
+    const r = await call("POST", API, data);
+    if (r.ok && r.data && r.data.id) {
+      const list = load().filter(x => x.id !== r.data.id);
+      list.unshift(r.data);
+      save(list);
+      return r.data;
+    }
+    return create(data);
+  }
+
+  // Диспетчер: загрузить заявки из базы. Возвращает "api", "forbidden" или "local".
+  async function sync(pin) {
+    const r = await call("GET", API, null, pin);
+    if (r.status === 403) return "forbidden";
+    if (r.ok && Array.isArray(r.data)) {
+      mode = "api";
+      // заявки, которые этот браузер сохранил локально, пока база была недоступна
+      // (номер может совпасть с номером в базе — тогда помечаем его буквой L)
+      const offline = load().filter(x => x.offline).map(x =>
+        r.data.some(s => s.id === x.id) ? Object.assign({}, x, { id: x.id.replace(/-L$/, "") + "-L" }) : x);
+      save(offline.concat(r.data));
+      return "api";
+    }
+    mode = "local";
+    return "local";
+  }
+
+  // Диспетчер меняет статус или мастера.
+  async function change(id, patch, pin) {
+    update(id, patch);
+    if (mode !== "api") return true;
+    const cur = load().find(x => x.id === id);
+    if (cur && cur.offline) return true;
+    const r = await call("PATCH", API + "?id=" + encodeURIComponent(id), patch, pin);
+    if (r.ok && r.data) update(id, r.data);
+    return r.ok;
+  }
+
+  window.TDStore = {
+    load, save, create, update, remove, reset, estimate, submit, sync, change,
+    get mode() { return mode; },
+    PROBLEMS, STATUSES, MASTERS, URGENT_FEE,
+  };
 })();

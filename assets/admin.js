@@ -1,24 +1,51 @@
 (function () {
   const S = window.TDStore;
   const $ = (sel) => document.querySelector(sel);
-  const PIN = "1234"; // демо-доступ; в продакшене — авторизация на сервере
+  const PIN = "1234"; // демо-PIN для работы без сервера; с базой PIN проверяет сервер (ADMIN_PIN)
   const AUTH_KEY = "trubadelo.admin";
+  let timer = null;
   const money = (n) => (n || 0).toLocaleString("ru-RU") + " ₸";
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  function isAuthed() { try { return sessionStorage.getItem(AUTH_KEY) === "1"; } catch (e) { return false; } }
+  function getPin() { try { const v = sessionStorage.getItem(AUTH_KEY); return v === "1" ? PIN : v; } catch (e) { return null; } }
+  function isAuthed() { return Boolean(getPin()); }
+
+  async function refresh() {
+    const res = await S.sync(getPin());
+    if (res === "forbidden") { try { sessionStorage.removeItem(AUTH_KEY); } catch (e) {} location.reload(); return; }
+    renderSource();
+    render();
+  }
+
+  function renderSource() {
+    const api = S.mode === "api";
+    $("#source").innerHTML = api
+      ? "🟢 Заявки хранятся в общей базе (Neon) и видны диспетчеру с любого устройства. Список обновляется каждые 15 секунд."
+      : "🟡 База сейчас недоступна, поэтому заявки хранятся в этом браузере (localStorage). Здесь видны заявки, оформленные в этом же браузере.";
+    $("#reset").textContent = api ? "↻ Обновить" : "↺ Демо-данные";
+  }
+
   function showPanel() {
     $("#login").style.display = "none";
     $("#panel").style.display = "";
     $("#logout").style.display = "";
+    renderSource();
     render();
+    refresh();
+    clearInterval(timer);
+    timer = setInterval(() => { if (S.mode === "api" && !document.hidden) refresh(); }, 15000);
   }
 
   $("#enter").addEventListener("click", login);
   $("#pin").addEventListener("keydown", (e) => { if (e.key === "Enter") login(); });
-  function login() {
-    if ($("#pin").value === PIN) {
-      try { sessionStorage.setItem(AUTH_KEY, "1"); } catch (e) {}
+  async function login() {
+    const pin = $("#pin").value;
+    $("#enter").disabled = true;
+    const res = await S.sync(pin);
+    $("#enter").disabled = false;
+    // с базой PIN проверяет сервер, без неё — демо-PIN в браузере
+    if (res === "api" || (res === "local" && pin === PIN)) {
+      try { sessionStorage.setItem(AUTH_KEY, pin); } catch (e) {}
       showPanel();
     } else {
       $("#f-pin").classList.add("error");
@@ -78,7 +105,7 @@
     }).join("");
   }
 
-  $("#rows").addEventListener("change", (e) => {
+  $("#rows").addEventListener("change", async (e) => {
     const el = e.target;
     if (!el.dataset.id) return;
     const patch = { [el.dataset.field]: el.value };
@@ -87,11 +114,15 @@
       const cur = S.load().find(r => r.id === el.dataset.id);
       if (cur && cur.status === "new") patch.status = "assigned";
     }
-    S.update(el.dataset.id, patch);
+    await S.change(el.dataset.id, patch, getPin());
     render();
   });
 
-  $("#reset").addEventListener("click", () => { S.reset(); render(); });
+  $("#reset").addEventListener("click", () => {
+    if (S.mode === "api") { refresh(); return; }
+    S.reset();
+    render();
+  });
 
   $("#export").addEventListener("click", () => {
     const head = ["id", "status", "problem", "description", "address", "date", "time", "urgent", "name", "phone", "price", "master", "createdAt"];
