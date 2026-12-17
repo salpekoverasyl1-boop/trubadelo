@@ -257,7 +257,7 @@ docs/materials/     речь, сценарий видео, доска задач
 
 | Что | Файл |
 |---|---|
-| **Итоговая интеллект-карта (6 ветвей)** | [mvp-trubadelo-final.xmind](docs/materials/mvp-trubadelo-final.xmind), [PDF](docs/materials/mvp-trubadelo-final.pdf) |
+| **Итоговая интеллект-карта (6 ветвей)** | [mvp-trubadelo-final.xmind](docs/materials/mvp-trubadelo-final.xmind), [PDF](docs/materials/mvp-trubadelo-final.pdf), [картинка](docs/mindmap-final.png) |
 | Интеллект-карта MVP | [mvp-mindmap.xmind](docs/mvp-mindmap.xmind), [PDF](docs/mvp-mindmap.pdf), [картинка](docs/mvp-mindmap.png) |
 | Интеллект-карта проекта | [mindmap-trubadelo.xmind](docs/materials/mindmap-trubadelo.xmind), [PDF](docs/materials/mindmap-trubadelo.pdf), [текстом](docs/materials/mindmap.md) |
 | Доска задач (Trello) | [доска](https://trello.com/b/QeXM0WEg/trubodello), [trello-board.md](docs/materials/trello-board.md), [CSV](docs/materials/trello-board.csv), [JSON](docs/materials/trello-board.json) |
@@ -265,6 +265,8 @@ docs/materials/     речь, сценарий видео, доска задач
 | Сценарий демо-видео | [demo-script.md](docs/materials/demo-script.md) |
 | Демо-видео | [demo-video.mp4](docs/demo-video.mp4) |
 | Презентация (Word) | [trubadelo-presentation.docx](docs/materials/trubadelo-presentation.docx) |
+
+![Итоговая интеллект-карта](docs/mindmap-final.png)
 
 ![Интеллект-карта MVP](docs/mvp-mindmap.png)
 
