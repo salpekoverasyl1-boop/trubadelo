@@ -5,7 +5,6 @@
 - 🌐 **Демо (Vercel):** https://trubadelo.vercel.app/ (сайт для клиентов)
 - 🛠 **Панель диспетчера:** https://trubadelo.vercel.app/admin.html (демо-PIN `1234`)
 - 🪞 **Зеркало на GitHub Pages:** https://salpekoverasyl1-boop.github.io/trubadelo/
-- 🎬 **Демо-видео:** [`docs/demo-video.mp4`](docs/demo-video.mp4)
 
 ![Главная](docs/screen-home.png)
 
