@@ -114,12 +114,22 @@
   }
 
   $("#back").addEventListener("click", () => go(Math.max(1, state.step - 1)));
-  $("#next").addEventListener("click", () => {
+  let sending = false;
+  $("#next").addEventListener("click", async () => {
     if (!validate(state.step)) return;
     if (state.step === 4) {
-      const req = S.create(collect());
-      $("#ticket").textContent = req.id;
-      go(5);
+      if (sending) return;
+      sending = true;
+      $("#next").disabled = true;
+      $("#next").textContent = "Отправляем…";
+      try {
+        const req = await S.submit(collect());
+        $("#ticket").textContent = req.id;
+        go(5);
+      } finally {
+        sending = false;
+        $("#next").disabled = false;
+      }
       return;
     }
     go(state.step + 1);
