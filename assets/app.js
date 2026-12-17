@@ -143,15 +143,17 @@
   const phone = $("#phone");
   function formatPhone(v) {
     let d = v.replace(/\D/g, "");
-    if (d.startsWith("8")) d = "7" + d.slice(1);
-    if (d && !d.startsWith("7")) d = "7" + d;
+    if (!d) return v.trim().startsWith("+") ? "+" : "";
+    if (!v.trim().startsWith("+")) {
+      // 8 701… → +7 701…; 701… → +7 701…; 7701… (11 цифр) оставляем
+      if (d.startsWith("8")) d = "7" + d.slice(1);
+      else if (!(d.length === 11 && d.startsWith("7"))) d = "7" + d;
+    }
     d = d.slice(0, 11);
     const p = [d.slice(1, 4), d.slice(4, 7), d.slice(7, 9), d.slice(9, 11)].filter(Boolean);
     return d ? "+7" + (p.length ? " " + p.join(" ") : "") : "";
   }
   phone.addEventListener("input", () => { phone.value = formatPhone(phone.value); });
-  phone.addEventListener("focus", () => { if (!phone.value) phone.value = "+7 "; });
-  phone.addEventListener("blur", () => { if (phone.value.trim() === "+7") phone.value = ""; });
 
   // ---------- Цена в шапке карточки ----------
   const priceEl = $("#live-price");

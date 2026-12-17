@@ -39,11 +39,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 19px; text-decoration: none; color: var(--ink); }
 .logo svg { width: 34px; height: 34px; flex: none; }
 .nav { display: flex; gap: 22px; align-items: center; }
-.nav a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 15px; }
+.nav a { white-space: nowrap; text-decoration: none; color: var(--muted); font-weight: 500; font-size: 15px; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
 .nav .nav-call { color: var(--paper); background: var(--ink); padding: 8px 14px; border-radius: 999px; font-weight: 600; }
 .nav .nav-call:hover { color: var(--paper); background: #24414f; }
 @media (max-width: 820px) { .nav .hide-sm { display: none; } .nav { gap: 14px; } }
+@media (max-width: 400px) { .logo { font-size: 16px; } .nav a { font-size: 14px; } .nav .nav-call { padding: 7px 12px; } }
 
 /* ---------- кнопки ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; padding: 13px 22px; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; text-decoration: none; transition: background .15s, box-shadow .15s, transform .06s; }
@@ -67,10 +68,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
   background-position: -1px -1px;
   border-bottom: 1px solid var(--line);
 }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 48px; padding: 56px 0 64px; align-items: start; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 48px; padding-top: 56px; padding-bottom: 64px; align-items: start; }
 .hero-copy { padding-top: 12px; }
 .hero h1 { font-size: clamp(34px, 4.6vw, 58px); font-weight: 700; line-height: 1.05; letter-spacing: -0.025em; }
-.hero h1 .drip { display: inline-block; width: .5em; height: .66em; background: var(--cold); border-radius: 50% 50% 50% 50% / 62% 62% 40% 40%; transform: rotate(180deg) translateY(-.06em); margin-left: .08em; }
+.hero h1 .drip { display: inline-block; width: .38em; height: .38em; background: var(--cold); border-radius: 0 50% 50% 50%; transform: rotate(45deg); margin-left: .14em; vertical-align: .02em; }
 .hero-lead { font-size: 19px; color: #2f4856; margin: 20px 0 28px; max-width: 30em; }
 .facts { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; max-width: 30em; }
 .facts li { display: flex; gap: 12px; align-items: baseline; background: var(--paper); border-radius: var(--r-sm); padding: 10px 14px; box-shadow: 0 1px 0 var(--grout); }
@@ -78,7 +79,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .facts span { color: var(--muted); font-size: 15px; }
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
 @media (max-width: 960px) {
-  .hero { grid-template-columns: 1fr; gap: 28px; padding: 32px 0 40px; }
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; padding-bottom: 40px; }
   .hero .facts, .hero .hero-cta.desktop { display: none; }
   .hero-lead { margin-bottom: 0; }
 }
@@ -96,7 +97,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .progress li::before { content: counter(st) ". "; }
 .progress li.active { border-top-color: var(--cold); color: var(--ink); font-weight: 600; }
 .progress li.passed { border-top-color: var(--cold); }
-@media (max-width: 480px) { .progress li { font-size: 0; } .progress li::before { font-size: 13px; } }
+@media (max-width: 480px) { .progress li { font-size: 11.5px; } }
 .step-title { font-size: 21px; margin: 0 0 6px; }
 .step-sub { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
 .step { display: none; }
@@ -104,13 +105,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 @keyframes stepIn { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
 
 /* плитки проблем — как кафель */
-.problems { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-@media (max-width: 560px) { .problems { grid-template-columns: repeat(2, 1fr); } }
+.problems { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 560px) { .problems { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .problem { position: relative; border: 1.5px solid var(--line); border-radius: var(--r-md); padding: 14px 12px 12px; cursor: pointer; background: var(--paper); text-align: left; font: inherit; color: inherit; transition: border-color .15s, background .15s; display: flex; flex-direction: column; gap: 2px; min-height: 124px; }
 .problem:hover { border-color: #a8bfcf; background: #fafcfd; }
 .problem.selected { border-color: var(--cold); background: var(--cold-soft); }
 .problem .ico { font-size: 26px; line-height: 1; margin-bottom: 6px; }
-.problem b { font-size: 15px; line-height: 1.25; }
+.problem b { font-size: 15px; line-height: 1.25; hyphens: auto; overflow-wrap: anywhere; }
 .problem small { color: var(--muted); font-size: 12.5px; line-height: 1.3; }
 .problem .from { margin-top: auto; padding-top: 6px; color: var(--brass); font-weight: 600; font-size: 13px; }
 
@@ -145,7 +146,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .slot:hover:not(:disabled) { border-color: #a8bfcf; }
 .slot.selected { border-color: var(--cold); background: var(--cold-soft); font-weight: 600; }
 .slot:disabled { color: #a9b8c2; background: #f4f7f9; cursor: not-allowed; text-decoration: line-through; }
-.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; }
+.check, .field .check { display: flex; font-weight: 500; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; }
 .check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--cold); flex: none; }
 
 .summary { background: #f6f9fb; border-radius: var(--r-md); padding: 14px 16px; margin-top: 4px; }
@@ -160,14 +161,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .done { text-align: center; padding: 8px 0; }
 .done-mark { width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 50%; background: var(--ok-soft); color: var(--ok); display: grid; place-items: center; font-size: 32px; }
 .ticket { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: .02em; background: var(--cold-soft); color: var(--cold-deep); padding: 8px 18px; border-radius: 12px; margin: 4px 0 14px; }
-.copy-btn { font: inherit; font-size: 13px; border: 0; background: var(--paper); color: var(--cold); border-radius: 8px; padding: 4px 8px; cursor: pointer; }
+.copy-btn { font-family: var(--body); font-weight: 600; letter-spacing: 0; font-size: 13px; border: 0; background: var(--paper); color: var(--cold); border-radius: 8px; padding: 4px 8px; cursor: pointer; }
 .tips { text-align: left; background: var(--brass-soft); border-radius: var(--r-md); padding: 14px 16px; margin: 6px 0 18px; font-size: 15px; }
 .tips h3 { font-family: var(--body); font-size: 15px; font-weight: 700; margin: 0 0 6px; }
 .tips ol { margin: 0; padding-left: 20px; }
 .done-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
 /* ---------- секции ---------- */
-.section { padding: 72px 0; }
+.section { padding-top: 72px; padding-bottom: 72px; }
 .section + .section { padding-top: 0; }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
 .section h2 { font-size: clamp(26px, 3vw, 36px); }
@@ -263,6 +264,7 @@ footer .container { display: flex; justify-content: space-between; gap: 16px; fl
 .table-wrap { background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--r-md); overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 920px; }
 th { text-align: left; padding: 12px; font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 1.5px solid var(--line); background: #f7fafb; }
+td a[href^="tel"], td.nowrap { white-space: nowrap; }
 td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
 tr.is-new td:first-child { box-shadow: inset 4px 0 0 var(--cold); }

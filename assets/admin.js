@@ -150,7 +150,7 @@
         <td>${p.ico} ${p.title}${r.urgent ? '<span class="pill urgent">срочно</span>' : ""}<br><small class="note">${esc(r.description)}</small></td>
         <td>${esc(r.name)}<br><a href="tel:${esc(r.phone).replace(/\s/g, "")}">${esc(r.phone)}</a></td>
         <td>${esc(r.address)}<br><small class="note">${when}</small></td>
-        <td>${money(r.price)}</td>
+        <td class="nowrap">${money(r.price)}</td>
         <td><select data-id="${esc(r.id)}" data-field="master" aria-label="Мастер для ${esc(r.id)}">${masterOpts}</select>${rating}</td>
         <td><span class="pill ${esc(r.status)}">${S.STATUSES[r.status] || esc(r.status)}</span><br><select data-id="${esc(r.id)}" data-field="status" style="margin-top:6px" aria-label="Статус ${esc(r.id)}">${statusOpts}</select></td>
       </tr>`;
