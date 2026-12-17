@@ -22,7 +22,6 @@
   🛠 Панель диспетчера: https://trubadelo.vercel.app/admin.html (демо-PIN 1234)  
   🪞 Зеркало: https://salpekoverasyl1-boop.github.io/trubadelo/  
   💻 GitHub (код и README): https://github.com/salpekoverasyl1-boop/trubadelo  
-  🎬 Демо-видео: https://github.com/salpekoverasyl1-boop/trubadelo/blob/main/docs/demo-video.mp4  
   🧠 Интеллект-карта XMind: https://app.xmind.com/share/ZkBFPgZE  
   🧠 Интеллект-карта PDF: https://github.com/salpekoverasyl1-boop/trubadelo/blob/main/docs/materials/mvp-trubadelo-final.pdf  
   🎤 Питч-дек (10 слайдов): https://claude.ai/artifact/6hpn5cC2toweytP6WqkdV6  

@@ -17,7 +17,7 @@
       "cards": [
         {
           "name": "📦 Пакет проекта",
-          "desc": "🌐 MVP (сайт для клиентов): https://trubadelo.vercel.app/\n🛠 Панель диспетчера: https://trubadelo.vercel.app/admin.html (демо-PIN 1234)\n🪞 Зеркало: https://salpekoverasyl1-boop.github.io/trubadelo/\n💻 GitHub (код и README): https://github.com/salpekoverasyl1-boop/trubadelo\n🎬 Демо-видео: https://github.com/salpekoverasyl1-boop/trubadelo/blob/main/docs/demo-video.mp4\n🧠 Интеллект-карта XMind: https://app.xmind.com/share/ZkBFPgZE\n🧠 Интеллект-карта PDF: https://github.com/salpekoverasyl1-boop/trubadelo/blob/main/docs/materials/mvp-trubadelo-final.pdf\n🎤 Питч-дек (10 слайдов): https://claude.ai/artifact/6hpn5cC2toweytP6WqkdV6\n🗣 Речь на 5 минут: https://github.com/salpekoverasyl1-boop/trubadelo/blob/main/docs/materials/speech-5min.md\n🤖 AI-инструменты: Claude (код MVP, тексты, интеллект-карта, презентация)",
+          "desc": "🌐 MVP (сайт для клиентов): https://trubadelo.vercel.app/\n🛠 Панель диспетчера: https://trubadelo.vercel.app/admin.html (демо-PIN 1234)\n🪞 Зеркало: https://salpekoverasyl1-boop.github.io/trubadelo/\n💻 GitHub (код и README): https://github.com/salpekoverasyl1-boop/trubadelo\n🧠 Интеллект-карта XMind: https://app.xmind.com/share/ZkBFPgZE\n🧠 Интеллект-карта PDF: https://github.com/salpekoverasyl1-boop/trubadelo/blob/main/docs/materials/mvp-trubadelo-final.pdf\n🎤 Питч-дек (10 слайдов): https://claude.ai/artifact/6hpn5cC2toweytP6WqkdV6\n🗣 Речь на 5 минут: https://github.com/salpekoverasyl1-boop/trubadelo/blob/main/docs/materials/speech-5min.md\n🤖 AI-инструменты: Claude (код MVP, тексты, интеллект-карта, презентация)",
           "labels": [
             "Must"
           ]

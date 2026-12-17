@@ -8,7 +8,6 @@
 | 🛠 Панель диспетчера | https://trubadelo.vercel.app/admin.html (демо-PIN `1234`) |
 | 🪞 Зеркало на GitHub Pages (без базы) | https://salpekoverasyl1-boop.github.io/trubadelo/ |
 | 📋 Доска задач Trello | https://trello.com/b/QeXM0WEg/trubodello |
-| 🎬 Демо-видео | [docs/demo-video.mp4](docs/demo-video.mp4) |
 | 🧠 Интеллект-карта | [PDF](docs/materials/mvp-trubadelo-final.pdf), [.xmind](docs/materials/mvp-trubadelo-final.xmind) |
 
 ![Главная](docs/screen-home.png)
@@ -233,7 +232,7 @@ assets/admin.js     логика панели диспетчера
 assets/track.js     логика страницы статуса
 assets/logo.svg     логотип и иконка сайта
 package.json        зависимость @neondatabase/serverless, Node.js 22+
-docs/               скриншоты, демо-видео, интеллект-карты
+docs/               скриншоты, интеллект-карты
 docs/materials/     речь, сценарий видео, доска задач, презентация
 ```
 
@@ -246,7 +245,7 @@ docs/materials/     речь, сценарий видео, доска задач
 
 | Этап | Что делаем |
 |---|---|
-| ✅ Сейчас (MVP) | сайт заказа, панель диспетчера, общая база Neon, демо-видео |
+| ✅ Сейчас (MVP) | сайт заказа, панель диспетчера, общая база Neon |
 | 1–2 месяц | уведомления в Telegram/WhatsApp, 15 интервью с жильцами, авторизация диспетчеров и роли |
 | 3 месяц | кабинет мастера: заявки на день, маршрут, фото «до/после» |
 | 6 месяц | онлайн-оплата (Kaspi, карта), отзывы и рейтинг, 5+ мастеров-партнёров, пилот с ОСИ |
@@ -263,7 +262,6 @@ docs/materials/     речь, сценарий видео, доска задач
 | Доска задач (Trello) | [доска](https://trello.com/b/QeXM0WEg/trubodello), [trello-board.md](docs/materials/trello-board.md), [CSV](docs/materials/trello-board.csv), [JSON](docs/materials/trello-board.json) |
 | Речь на 5 минут | [speech-5min.md](docs/materials/speech-5min.md) |
 | Сценарий демо-видео | [demo-script.md](docs/materials/demo-script.md) |
-| Демо-видео | [demo-video.mp4](docs/demo-video.mp4) |
 | Презентация (Word) | [trubadelo-presentation.docx](docs/materials/trubadelo-presentation.docx) |
 
 ![Итоговая интеллект-карта](docs/mindmap-final.png)
